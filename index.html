@@ -189,9 +189,10 @@ o.textContent=(n&&p)?('Thank you, '+n+'. Your application is received. We will c
         });
         if (!res.ok) {
           const err = await res.json();
-          alert("Firebase Error: " + (err.error?.message || res.status));
+          alert("Error: " + (err.error?.message || res.status));
         } else {
-          alert("Saved to Firebase! Check Firestore Data now.");
+          alert("Your application has been submitted. We'll contact you soon!");
+");
         }
       } catch (e) {
         alert("Network Error: " + e.message);
