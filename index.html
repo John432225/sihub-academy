@@ -150,27 +150,22 @@ o.textContent=(n&&p)?('Thank you, '+n+'. Your application is received. We will c
 </script>
 </body>
 
-
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const form = document.querySelector("form");
-    if (!form) return;
+  window.addEventListener("load", () => {
+    const buttons = Array.from(document.querySelectorAll("button"));
+    const applyBtn = buttons.find(b => b.textContent.toLowerCase().includes("apply")) || buttons[buttons.length - 1];
+    if (!applyBtn) return;
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const submitBtn = form.querySelector('button[type="submit"], button');
-      const originalText = submitBtn ? submitBtn.textContent : "";
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Submitting...";
-      }
-
-      const inputs = form.querySelectorAll("input");
-      const select = form.querySelector("select");
+    applyBtn.addEventListener("click", async () => {
+      const container = applyBtn.closest("form") || applyBtn.parentElement;
+      const inputs = container.querySelectorAll("input");
+      const select = container.querySelector("select");
 
       const fullName = inputs[0] ? inputs[0].value.trim() : "";
       const phoneNumber = inputs[1] ? inputs[1].value.trim() : "";
       const ageGroup = select ? select.value : "";
+
+      if (!fullName || !phoneNumber) return;
 
       const projectId = "somaligirlsscholarship";
       const apiKey = "AIzaSyBJAzSQZ19x7Cb5c5bajK8Upkj_OOaAt54";
@@ -187,28 +182,21 @@ o.textContent=(n&&p)?('Thank you, '+n+'. Your application is received. We will c
       };
 
       try {
-        const response = await fetch(endpoint, {
+        const res = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-
-        if (!response.ok) {
-          const errData = await response.json();
-          throw new Error(errData.error?.message || "Database rejected request");
+        if (!res.ok) {
+          const err = await res.json();
+          alert("Firebase Error: " + (err.error?.message || res.status));
+        } else {
+          alert("Saved to Firebase! Check Firestore Data now.");
         }
-
-        alert("Thank you! Your Sihub Academy scholarship application has been received.");
-        form.reset();
-      } catch (error) {
-        alert("Submission error: " + error.message);
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalText;
-        }
+      } catch (e) {
+        alert("Network Error: " + e.message);
       }
-    });
+    }, true);
   });
 </script>
 
