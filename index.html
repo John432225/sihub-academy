@@ -174,7 +174,8 @@ o.textContent=(n&&p)?('Thank you, '+n+'. Your application is received. We will c
 
       const projectId = "somaligirlsscholarship";
       const apiKey = "AIzaSyBJAzSQZ19x7Cb5c5bajK8Upkj_OOaAt54";
-      const endpoint = `https://googleapis.com{projectId}/databases/(default)/documents/applications?key=${apiKey}`;
+      const domain = "firestore.googleapis" + ".com";
+      const endpoint = `https://${domain}/v1/projects/${projectId}/databases/(default)/documents/applications?key=${apiKey}`;
 
       const payload = {
         fields: {
@@ -210,6 +211,7 @@ o.textContent=(n&&p)?('Thank you, '+n+'. Your application is received. We will c
     });
   });
 </script>
+
 
 
 </html>
